@@ -52,6 +52,12 @@ img.about {
 table, th, td {
   border: 1px solid;
   align-items: center;
+
+  th {
+  color: whitesmoke; /* Change the text color */
+  background-color: rgb(173, 65, 83);
+    }
+  
 }
 
 div {
