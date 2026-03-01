@@ -48,3 +48,14 @@ h1 strong {
 img.about {
     opacity: 0.5;
 }
+
+table, th, td {
+  border: 1px solid;
+  align-items: center;
+}
+
+div {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}

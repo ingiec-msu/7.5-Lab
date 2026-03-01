@@ -3,5 +3,39 @@ layout: layout.liquid
 title: 11ty Boilerplate
 ---
 
-<h1>Yet Another 11ty <strong>Boilerplate</strong></h1>
-<img alt="pine" src="/images/pine.png" width="50" />
+
+
+<h1>Books</h1>
+
+<div>
+
+  <table>
+    <thead>
+      <tr><th>Title</th><th>Author</th><th>ISBN</th></tr>
+    </thead>
+    <tbody id="books"></tbody>
+  </table>
+
+</div>
+
+<script type="module">
+import { createClient } from "https://cdn.skypack.dev/@supabase/supabase-js";
+
+const supabaseUrl = 'https://jvfcindsgsmwlxbqhqst.supabase.co';
+const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp2ZmNpbmRzZ3Ntd2x4YnFocXN0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE4NzEwMjgsImV4cCI6MjA4NzQ0NzAyOH0.JNHHng0QabyiLSb_rUK9hLH9BoXRd0Cv0jMeDHdxppk';
+
+const supabase = createClient(supabaseUrl, supabaseKey);
+
+async function getBooks() {
+  let { data: books, error } = await supabase
+    .from('books')
+    .select('*');
+  let bookList = document.getElementById('books');
+  
+  for (let book of books) {
+     bookList.innerHTML += `<tr><td>${book.title}</td><td>${book.author}</td><td>${book.ISBN}</td></tr>`;
+   }
+}
+
+getBooks();
+</script>
